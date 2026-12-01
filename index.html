@@ -74,7 +74,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px 120px}
   box-shadow:0 10px 26px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.2);
 }
 .title-wrap small{display:block;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-size:11px;margin-bottom:3px}
-.title{font-size:31px;line-height:1;font-weight:700;color:var(--gold-soft)}
+.title{font-size:31px;line-height:1;font-weight:700;color:var(--gold-soft);font-family:Georgia, "Times New Roman", serif;text-shadow:0 0 20px rgba(239,199,121,.18), 0 2px 10px rgba(0,0,0,.35);letter-spacing:.01em}
 .ghost-btn{border:1px solid rgba(239,199,121,.35);border-radius:999px;background:rgba(8,24,34,.35);color:var(--gold-soft);padding:10px 14px;backdrop-filter:blur(7px);box-shadow:var(--shadow)}
 .page{animation:fade .25s ease}
 @keyframes fade{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -134,13 +134,14 @@ main{max-width:620px;margin:0 auto;padding:18px 16px 120px}
 .clean-tiny{font-size:13px;color:var(--muted)}
 .quote{
   text-align:center;color:var(--gold-soft);font-style:italic;
-  margin:16px auto 10px; max-width:34ch; font-size:17px;
+  margin:18px auto 12px; max-width:40ch; font-size:18px; line-height:1.35;
+  text-shadow:0 0 14px rgba(239,199,121,.12), 0 2px 10px rgba(0,0,0,.26);
 }
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.section-head h2{margin:0;font-size:24px;color:var(--gold-soft);line-height:1.08}
+.section-head h2{margin:0;font-size:24px;color:var(--gold-soft);line-height:1.08;font-family:Georgia, "Times New Roman", serif;text-shadow:0 0 14px rgba(239,199,121,.1)}
 .section-head .mini{font-size:12px;color:var(--muted)}
 .progress-shell{margin-top:14px}
-.milestone-name{font-size:30px;line-height:1.05;font-weight:700;color:#fff0c7;margin:4px 0 12px}
+.milestone-name{font-size:30px;line-height:1.05;font-weight:700;color:#fff0c7;margin:4px 0 12px;font-family:Georgia, "Times New Roman", serif;text-shadow:0 0 14px rgba(239,199,121,.1)}
 .progress-track{
   height:18px;border-radius:999px;overflow:hidden;position:relative;background:#2a1b1b;
   border:1px solid rgba(255,255,255,.06);box-shadow:inset 0 2px 8px rgba(0,0,0,.3);
@@ -154,14 +155,14 @@ main{max-width:620px;margin:0 auto;padding:18px 16px 120px}
   var(--heroImage) center/cover no-repeat;
   border:1px solid rgba(255,255,255,.05);
 }
-.principle-word{font-size:34px;line-height:1.05;font-weight:700;color:var(--gold-soft);margin:2px 0 8px}
+.principle-word{font-size:36px;line-height:1.05;font-weight:700;color:var(--gold-soft);margin:2px 0 8px;font-family:Georgia, "Times New Roman", serif;text-shadow:0 0 16px rgba(239,199,121,.14)}
 .practice{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:var(--text)}
 .button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .btn{font:inherit;border:1px solid rgba(239,199,121,.3);border-radius:14px;padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.primary{background:linear-gradient(180deg,#efc779,#dab15b);color:#10252d;box-shadow:0 10px 22px rgba(0,0,0,.22)}
 .btn.secondary{background:rgba(255,255,255,.04);color:var(--gold-soft)}
 .reading-preview{color:var(--text);font-size:18px;line-height:1.55}
-.reading-title{font-size:28px;color:var(--gold-soft);margin:4px 0 12px;line-height:1.1}
+.reading-title{font-size:28px;color:var(--gold-soft);margin:4px 0 12px;line-height:1.1;font-family:Georgia, "Times New Roman", serif;text-shadow:0 0 14px rgba(239,199,121,.1)}
 .principles-grid{display:grid;grid-template-columns:1fr;gap:14px}
 .principle-card{padding:0;overflow:hidden}
 .principle-card .inner{padding:16px 18px 18px}
@@ -186,6 +187,14 @@ main{max-width:620px;margin:0 auto;padding:18px 16px 120px}
   color:#31220a;border-color:rgba(255,227,179,.68);box-shadow:0 0 0 2px rgba(239,199,121,.14), 0 18px 28px rgba(0,0,0,.26), 0 0 24px rgba(239,199,121,.12);
 }
 .medal .label{font-size:13px;color:var(--muted);line-height:1.2}
+.medal.earned .sparkle{position:absolute;width:12px;height:12px;pointer-events:none;opacity:0;transform:scale(.35) rotate(0deg);animation:twinkle 3.4s infinite ease-in-out;filter:drop-shadow(0 0 8px rgba(255,230,160,.6))}
+.medal.earned .sparkle::before,.medal.earned .sparkle::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(180deg, rgba(255,246,214,1), rgba(245,198,95,.82));border-radius:999px}
+.medal.earned .sparkle::before{width:2px;height:12px}
+.medal.earned .sparkle::after{width:12px;height:2px}
+.medal.earned .sparkle.s1{top:18px;right:16px;animation-delay:.2s}
+.medal.earned .sparkle.s2{bottom:18px;left:16px;animation-delay:1.3s}
+.medal.earned .sparkle.s3{top:50%;left:50%;transform:translate(-50%,-50%) scale(.35);animation-delay:2.2s}
+@keyframes twinkle{0%,68%,100%{opacity:0;transform:scale(.3) rotate(0deg)}72%{opacity:1;transform:scale(1) rotate(45deg)}80%{opacity:.7;transform:scale(.75) rotate(90deg)}}
 .form-row{display:grid;gap:12px}
 label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
 input,select,textarea{
@@ -241,6 +250,20 @@ body[data-scene="night"]{--heroImage:url('scene-night.jpg')}
 .affirmation{text-align:center;font-style:italic;color:#f9e2af;padding:16px 0 0;margin-bottom:0;line-height:1.5}
 .daily-focus .button-row{justify-content:center}
 @media(prefers-reduced-motion:reduce){.page{animation:none}*{scroll-behavior:auto!important}}
+
+/* V1.3: quieter home and a compact, accessible principles library */
+.daily-focus{padding:22px 20px}.daily-focus .practice{margin-top:12px}
+#dailyPractice,.action-box{background:#10382f;border:1px solid #34745e;color:#d3f2e4}
+#dailyPractice strong,.action-box strong{display:block;color:#8ce4b5;margin-bottom:7px;font-size:16px}
+#principles .principles-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.principle-drop{background:linear-gradient(145deg,#15313d,#0d2632);border:1px solid #34545d;border-radius:15px;overflow:hidden}
+.principle-drop summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;color:#f3cf87;font-size:20px;font-weight:600;min-height:54px;font-family:Georgia, "Times New Roman", serif;text-shadow:0 0 12px rgba(239,199,121,.1)}
+.principle-drop summary::-webkit-details-marker{display:none}
+.principle-drop summary::after{content:'';width:9px;height:9px;border-right:2px solid #a9cbc5;border-bottom:2px solid #a9cbc5;transform:rotate(45deg);margin-right:4px;transition:transform .18s}
+.principle-drop[open] summary::after{transform:rotate(225deg)}
+.principle-drop summary:focus-visible{outline:2px solid #f3cf87;outline-offset:-3px}
+.principle-content{padding:3px 17px 17px;color:#f6f0e2}.principle-content h3{font-size:16px;margin:0 0 6px;font-weight:600}.principle-content p{margin:0;line-height:1.55}.principle-content .action-box{margin-top:15px;padding:13px 14px}
+@media(prefers-reduced-motion:reduce){.page{animation:none}.principle-drop summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -271,16 +294,16 @@ body[data-scene="night"]{--heroImage:url('scene-night.jpg')}
             <small>Clean time</small>
             <div class="clean-main" id="clean">Your journey</div>
             <div class="clean-sub" id="clock">Set your recovery date</div>
-            <div class="clean-tiny" id="sinceLine">Recovery is a daily, ongoing process.</div>
+            <div class="clean-tiny" id="sinceLine">Recovery is a daily ongoing process built upon application of spiritual principles.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <p class="quote">“Recovery is a daily, ongoing process.”</p>
+    <p class="quote">Recovery is a daily ongoing process built upon application of spiritual principles.</p>
 
     <div class="card daily-focus">
-      <div class="landscape-band" role="img" aria-label="Atmospheric landscape"></div>
+      
       <div class="overline">Spiritual principle of the day</div>
       <div class="principle-word" id="dailyPrinciple">Hope</div>
       <p id="dailyMeaning">Making room for the possibility of change.</p>
@@ -332,11 +355,11 @@ body[data-scene="night"]{--heroImage:url('scene-night.jpg')}
     <div class="card">
       <div class="section-head">
         <div>
-          <div class="overline">Spiritual principles</div>
-          <h2>Ideas to practise in daily life</h2>
+          <div class="overline">Understand · Practise · Live</div>
+          <h2>Spiritual Principles</h2>
         </div>
       </div>
-      <p class="help">A gentle library of guiding principles for recovery, regardless of belief or background.</p>
+      <p class="help">A different principle is featured on your home screen every day. The action to practise for every principle below also changes daily. Tap any principle to see what it means and how to put it into practice.</p>
     </div>
     <div class="principles-grid" id="library"></div>
   </section>
@@ -453,25 +476,7 @@ body[data-scene="night"]{--heroImage:url('scene-night.jpg')}
 
 <script>
 const $ = id => document.getElementById(id);
-const PRINCIPLES = [
-  ['Honesty','Seeing ourselves and our circumstances clearly.','Tell someone you trust one thing you have been avoiding.'],
-  ['Hope','Making room for the possibility of change.','Notice one small sign that things can be different.'],
-  ['Faith','Trusting the process without needing every answer.','Take one helpful action even without certainty.'],
-  ['Courage','Taking a worthwhile step even when afraid.','Make the call or have the conversation you have been postponing.'],
-  ['Integrity','Bringing our actions into line with our values.','Keep one promise you have made today.'],
-  ['Willingness','Being open to a different way of living.','Try one suggestion from a trusted person.'],
-  ['Humility','Recognising that we do not have all the answers.','Listen without preparing your reply.'],
-  ['Service','Offering help without expecting a reward.','Do something useful for someone else.'],
-  ['Acceptance','Acknowledging reality without having to approve of it.','Name one thing you cannot control and one thing you can.'],
-  ['Gratitude','Noticing what is present rather than only what is missing.','Write down three ordinary things you appreciate.'],
-  ['Patience','Allowing change to take the time it needs.','Give yourself permission to make progress slowly.'],
-  ['Forgiveness','Making room to move forward without denying harm.','Consider one resentment you can discuss safely.'],
-  ['Responsibility','Owning our choices without taking on everyone else’s.','Complete one manageable task you have neglected.'],
-  ['Compassion','Responding to suffering with kindness.','Speak to yourself as you would to a friend.'],
-  ['Perseverance','Returning to helpful actions even after difficulty.','Repeat one recovery habit that has helped before.'],
-  ['Surrender','Letting go of the struggle to control everything.','Ask for help with something you cannot manage alone.']
-];
-const DAILY_EXTRAS = [["Write down something you have been minimising, without judging yourself.", "Correct a small misunderstanding instead of letting it stand.", "Where might I be telling myself only part of the story?", "Today I can be truthful without being cruel."], ["Remember a time when something improved that you thought never would.", "Ask someone in recovery what helped them through a difficult day.", "What possibility can I leave open today?", "Today I make room for possibility."], ["Follow through on a helpful routine before deciding whether it is working.", "Recall a person or experience that has earned your trust.", "What can I do without needing a guarantee?", "Today I can take a step without seeing the whole path."], ["Ask for help with one thing that feels uncomfortable.", "Take one small, safe step towards a task you have avoided.", "What safe action would I take if fear were not in charge?", "Today I choose courage over avoidance."], ["Notice one place where your actions and values differ; choose a small correction.", "Do one useful thing even if nobody will know.", "What would it mean to live my values today?", "Today I bring my actions closer to my values."], ["Listen to an unfamiliar suggestion without immediately rejecting it.", "Try a healthy routine you have been putting off.", "What might I learn by being open to a different approach?", "Today I am willing to learn."], ["Admit that you do not know something and ask a respectful question.", "Give another person credit for something they have taught you.", "Where could listening help more than explaining?", "Today I do not need to have all the answers."], ["Offer a small practical kindness, respecting the other person’s boundaries.", "Check in with someone who might appreciate a friendly message.", "How can I help without needing recognition?", "Today I can make a useful contribution."], ["Write down a difficult fact and a constructive response available to you.", "Notice an inconvenience without trying to change everything around it.", "What can I stop fighting that is outside my control?", "Today I can acknowledge reality and choose my response."], ["Thank someone for a specific kindness.", "Spend a few moments noticing something ordinary that supports you.", "What am I overlooking because it is familiar?", "Today I notice what is already here."], ["Give a slow task your attention without rushing it.", "When you feel impatient, allow yourself a moment before responding.", "Where am I demanding results before they have had time to grow?", "Today I allow progress to unfold."], ["Write privately about a hurt and what a safe boundary might look like.", "Discuss a resentment with a trusted person if you feel ready.", "What could letting go mean without excusing harm?", "Today I can move forward at my own pace."], ["Choose one commitment you can realistically complete.", "Acknowledge a mistake and consider a safe way to put it right.", "Which part of this situation is mine to address?", "Today I take ownership of my choices."], ["Notice a harsh thought about yourself and respond with a kinder one.", "Listen to someone without trying to fix their feelings.", "How would I respond to a friend in my position?", "Today kindness can coexist with accountability."], ["Return to one helpful habit even if yesterday was difficult.", "Break a challenging task into one manageable next step.", "What can I keep doing even when progress feels slow?", "Today I can begin again."], ["Name one outcome you cannot guarantee and focus on your next action.", "Share a worry with someone trustworthy instead of carrying it alone.", "What am I trying to control that I could release?", "Today I can ask for help and let go of what is not mine."]];
+const PRINCIPLES = [{"name": "Acceptance", "meaning": "Recognising things as they really are, even when we wish they were different.", "actions": ["Name one thing you cannot change and one thing you can.", "Accept a change to your daily routine without arguing about it.", "Write down a difficult fact and one useful response.", "Notice a feeling without trying to make it disappear.", "Let someone have a different opinion without trying to change it.", "When a shared facility is busy, choose another useful task.", "Acknowledge a mistake without making excuses.", "Ask what is possible today rather than what should have happened yesterday.", "Allow a plan to change and choose your next step.", "Accept help with a task that is difficult right now."], "question": "What am I fighting that is outside my control?", "affirmation": "Today I can choose how I respond."}, {"name": "Compassion", "meaning": "Noticing suffering and responding with kindness, including towards yourself.", "actions": ["Speak to yourself as you would to a friend.", "Ask someone who seems quiet whether they would like company.", "Listen to a struggling resident without giving unsolicited advice.", "Give someone space if they ask for it.", "Replace one harsh judgement with a kinder possibility.", "Offer a cup of tea to someone having a difficult day.", "Notice your own need for rest and take an appropriate break.", "Respond calmly to a minor mistake someone makes.", "Ask a trusted person for support rather than criticising yourself.", "Remember that kindness and boundaries can exist together; practise both in one conversation."], "question": "Where could kindness make a difference today?", "affirmation": "Today I can be kind without abandoning my boundaries."}, {"name": "Courage", "meaning": "Doing something worthwhile even when you feel afraid.", "actions": ["Ask for help with something you have been struggling with.", "Share one honest feeling with someone you trust.", "Ask a question in a group when you are unsure.", "Take a small safe step towards a task you have avoided.", "Politely say no to something that threatens your recovery.", "Tell a trusted person about a worry you have been hiding.", "Admit that you are finding something difficult.", "Attend a support activity you feel nervous about, if appropriate.", "Ask for clarification rather than pretending to understand.", "Raise a concern respectfully with a trusted staff member."], "question": "What safe step would I take if fear were not deciding for me?", "affirmation": "Today I can act even when I feel afraid."}, {"name": "Discipline", "meaning": "Doing helpful things consistently, even when you do not feel like doing them.", "actions": ["Complete one agreed task before moving on to something enjoyable.", "Arrive on time for a planned group.", "Follow your agreed morning routine.", "Put away something you have used in a shared space.", "Set aside five minutes for reflection.", "Prepare what you need for tomorrow before bed.", "Take an agreed break rather than abandoning a task.", "Finish a small responsibility you have been postponing.", "Keep a realistic appointment you made with yourself.", "Choose one healthy routine and repeat it today."], "question": "Which small routine would help me most today?", "affirmation": "Today I can build helpful habits one action at a time."}, {"name": "Faith", "meaning": "Trusting that recovery is possible without needing to know exactly how everything will turn out.", "actions": ["Take one helpful action even without certainty.", "Ask someone what helped them trust recovery.", "Recall a time when asking for help worked out.", "Follow an agreed recovery routine before judging its results.", "Write down one thing you can trust today.", "Let a trusted person support you with a difficult task.", "Take a moment for prayer or quiet reflection, according to your beliefs.", "Notice evidence of progress in your own life.", "Try a helpful suggestion without demanding immediate results.", "Make a realistic plan for today rather than trying to predict the future."], "question": "What can I do without needing a guarantee?", "affirmation": "Today I can take a step without seeing the whole path."}, {"name": "Forgiveness", "meaning": "Making room to move forward from hurt without excusing harm or giving up safe boundaries.", "actions": ["Write privately about a hurt and what a safe boundary might look like.", "Talk to a trusted person about a resentment if you feel ready.", "Notice a minor grievance without rehearsing it repeatedly.", "Give yourself permission to learn from a past mistake.", "Separate forgiving someone from trusting them again.", "Choose not to retaliate over a small disagreement.", "Identify one safe way to care for yourself after a difficult interaction.", "Write an unsent letter if that feels helpful.", "Allow yourself time rather than forcing forgiveness.", "Ask what moving forward safely might mean for you."], "question": "What could letting go mean without excusing harm?", "affirmation": "Today I can move forward at my own pace."}, {"name": "Gratitude", "meaning": "Noticing and appreciating what is good or helpful, even on a difficult day.", "actions": ["Write down three ordinary things you appreciate.", "Thank someone for a specific kindness.", "Notice something you have today that you once missed.", "Appreciate a meal or a warm drink without rushing.", "Tell someone how their help made a difference.", "Notice one thing your body allows you to do.", "Write down a useful lesson you learned this week.", "Thank someone who contributes to your shared home.", "Spend a moment appreciating a peaceful part of your day.", "Name one opportunity recovery has given you."], "question": "What am I overlooking because it is familiar?", "affirmation": "Today I notice what is already here."}, {"name": "Honesty", "meaning": "Being truthful with yourself and others, even when it feels uncomfortable.", "actions": ["Have one honest conversation about how you are feeling.", "Correct a small misunderstanding instead of letting it stand.", "Admit when you do not understand something.", "Tell a trusted person when you need support.", "Notice an excuse you are making and name the real reason privately.", "Give an accurate account of a mistake without exaggerating or minimising it.", "Say when you cannot realistically keep a commitment.", "Acknowledge a feeling rather than pretending everything is fine.", "Return something you borrowed and explain any delay truthfully.", "Write down one fact you have been avoiding without judging yourself."], "question": "Where might I be telling myself only part of the story?", "affirmation": "Today I can be truthful without being cruel."}, {"name": "Hope", "meaning": "Believing that life can change for the better, even when things are difficult.", "actions": ["Identify one positive change recovery has brought you.", "Ask someone what helped them through a difficult day.", "Remember a problem that once seemed impossible but improved.", "Write down one realistic thing you look forward to.", "Notice a small sign that your situation can change.", "Make a simple plan for tomorrow.", "Read a recovery reflection and identify one helpful idea.", "Share an encouraging observation with someone who welcomes it.", "Recall a strength you used to get through a difficult moment.", "Choose one action that could make today a little better."], "question": "What possibility can I leave open today?", "affirmation": "Today I make room for possibility."}, {"name": "Humility", "meaning": "Recognising that we are neither better nor worse than others and that we do not have all the answers.", "actions": ["Listen to someone without interrupting or offering your own opinion.", "Ask for help with something you normally insist on doing yourself.", "Consider feedback before becoming defensive.", "Admit that you do not know something and ask a respectful question.", "Give someone credit for something they taught you.", "Do a shared household task without expecting praise.", "Notice when you compare yourself with someone else and return to your own progress.", "Let another person choose how to approach a shared task when appropriate.", "Apologise for a minor mistake without adding an excuse.", "Ask someone what they think before assuming you know the answer."], "question": "Where could listening help more than explaining?", "affirmation": "Today I do not need to have all the answers."}, {"name": "Integrity", "meaning": "Making sure your behaviour matches your values, even when nobody is watching.", "actions": ["Keep a promise even if nobody is checking.", "Return a borrowed item on time.", "Complete your share of a communal task without a reminder.", "Choose not to join in gossip.", "Admit when you have not completed something you agreed to do.", "Respect someone’s confidence unless safety requires seeking help.", "Make a small correction where your actions differ from your values.", "Treat someone respectfully even when you disagree.", "Follow an agreed rule when it would be easy to ignore it.", "Before making a promise, check that you can realistically keep it."], "question": "What would it mean to live my values today?", "affirmation": "Today I bring my actions closer to my values."}, {"name": "Love", "meaning": "Caring about the wellbeing of yourself and others through respectful actions.", "actions": ["Offer a sincere word of encouragement.", "Make time for a healthy conversation with someone you care about.", "Respect someone’s request for space.", "Do something that supports your own wellbeing.", "Listen attentively to a friend without checking your phone.", "Thank someone for being present in your life.", "Choose a kind response when you feel irritated.", "Offer practical help after asking whether it is wanted.", "Set a respectful boundary that protects your recovery.", "Notice one good quality in someone and tell them if appropriate."], "question": "How can I show care while respecting boundaries?", "affirmation": "Today I can express care through my actions."}, {"name": "Patience", "meaning": "Giving people, situations and yourself the time they need.", "actions": ["Wait your turn in a shared space without rushing others.", "Pause before replying when you feel irritated.", "Give a slow task your full attention.", "Allow someone time to finish explaining their thoughts.", "Set a realistic deadline for a personal goal.", "Notice impatience without acting on it immediately.", "Accept that learning a new skill takes practice.", "Let a minor delay pass without complaining.", "Give yourself time to understand a difficult idea.", "Choose one task to do steadily rather than hurrying through it."], "question": "Where am I demanding results too quickly?", "affirmation": "Today I allow progress to unfold."}, {"name": "Perseverance", "meaning": "Continuing with helpful actions even when progress is slow or difficulties arise.", "actions": ["Return to a recovery habit that helped before.", "Break a difficult task into one manageable step.", "Try again at something you found hard yesterday.", "Ask for support when you feel like giving up.", "Complete a small part of a longer project.", "Notice one improvement that took time to achieve.", "Make a realistic plan for dealing with a setback.", "Attend an agreed recovery activity even if motivation is low.", "Resume a helpful routine after missing a day.", "Celebrate completing an effort rather than only its result."], "question": "What can I keep doing even when progress feels slow?", "affirmation": "Today I can begin again."}, {"name": "Respect", "meaning": "Treating yourself and others as people whose feelings, rights and boundaries matter.", "actions": ["Knock before entering someone’s room.", "Listen to a different opinion without insulting the person.", "Ask before borrowing an item.", "Keep noise at a considerate level in shared spaces.", "Use someone’s preferred name.", "Respect a person's choice not to discuss a private matter.", "Leave a shared area ready for the next person.", "Disagree with an idea without attacking the person.", "Give yourself permission to decline an unreasonable request.", "Thank someone for explaining their boundary."], "question": "Whose boundary could I pay more attention to today?", "affirmation": "Today I can respect myself and others."}, {"name": "Responsibility", "meaning": "Taking ownership of your choices and doing your part without taking responsibility for everyone else.", "actions": ["Complete one manageable task you have neglected.", "Acknowledge a mistake and consider how to put it right safely.", "Check your agreed commitments for the day.", "Tell someone in advance if you cannot meet an obligation.", "Keep your personal area tidy.", "Ask for clarification about a responsibility you do not understand.", "Choose a realistic task and finish it.", "Notice where you are blaming someone for a choice you made.", "Take care of an appointment or ask for help arranging it.", "Identify one consequence of your actions and a constructive next step."], "question": "Which part of this situation is mine to address?", "affirmation": "Today I take ownership of my choices."}, {"name": "Service", "meaning": "Helping others in a useful way without expecting recognition or reward.", "actions": ["Do a small helpful task in a shared space.", "Offer to help someone with an agreed chore.", "Welcome a newcomer without pressuring them to talk.", "Share a useful recovery resource if someone asks.", "Check whether someone would appreciate a friendly conversation.", "Thank a volunteer or staff member for their contribution.", "Make a communal space more comfortable for the next person.", "Offer your time to an appropriate group task.", "Help someone find information rather than doing everything for them.", "Choose one act of kindness that respects your own limits."], "question": "How can I help without needing recognition?", "affirmation": "Today I can make a useful contribution."}, {"name": "Surrender", "meaning": "Letting go of the struggle to control everything and accepting appropriate help.", "actions": ["Ask for help with something you cannot manage alone.", "Name an outcome you cannot guarantee and focus on your next action.", "Share a worry with someone trustworthy.", "Stop trying to win a minor argument and listen instead.", "Write down what is outside your control.", "Allow someone else to make their own decision.", "Follow an agreed recovery plan rather than trying to solve everything alone.", "Take a quiet moment to release a worry you cannot resolve today.", "Ask a trusted person to help you identify your next step.", "Let go of one unnecessary demand you are placing on yourself."], "question": "What am I trying to control that I could release?", "affirmation": "Today I can ask for help and let go of what is not mine."}, {"name": "Tolerance", "meaning": "Allowing people to have different beliefs, habits and opinions without mistreating them.", "actions": ["Listen to an opinion you disagree with without mocking it.", "Notice an assumption you have made about someone and question it.", "Allow someone to enjoy a different harmless activity.", "Share a communal space considerately with someone unlike you.", "Ask a respectful question about a different viewpoint.", "Avoid making a generalisation about a group of people.", "Let a minor harmless annoyance pass.", "Accept that another person may recover differently from you.", "Practise disagreeing calmly while keeping appropriate boundaries.", "Notice a difference between you and someone else without ranking either person."], "question": "How can I make room for differences without abandoning my boundaries?", "affirmation": "Today I can allow others to be themselves."}, {"name": "Willingness", "meaning": "Being prepared to try a helpful new approach, even if it feels unfamiliar.", "actions": ["Act on one constructive suggestion today.", "Listen to a new idea before deciding whether it is useful.", "Try a healthy routine you have been putting off.", "Ask someone to show you a skill you want to learn.", "Attend an appropriate recovery activity you have not tried before.", "Consider a different way of approaching a shared task.", "Make a small change to a habit that is not helping you.", "Ask for feedback on something you want to improve.", "Write down one change you are ready to try.", "Give a reasonable suggestion a fair chance before dismissing it."], "question": "What might I learn by being open to a different approach?", "affirmation": "Today I am willing to learn."}];
 const store = {
   get(k){ try { return localStorage.getItem('journey.' + k) || ''; } catch { return ''; } },
   set(k,v){ try { localStorage.setItem('journey.' + k, v); return true; } catch { return false; } }
@@ -520,40 +525,39 @@ function daily(){
   const n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026,0,1)) / 86400000);
   const idx = ((n % PRINCIPLES.length) + PRINCIPLES.length) % PRINCIPLES.length;
   const p = PRINCIPLES[idx];
-  const extra = DAILY_EXTRAS[idx];
-  const cycle = ((Math.floor(n / PRINCIPLES.length) % 3)+3)%3;
-  const practice = [p[2],extra[0],extra[1]][cycle];
-  $('dailyPrinciple').textContent = p[0];
-  $('dailyMeaning').textContent = p[1];
-  $('dailyPractice').innerHTML = `<strong>Practise today:</strong> ${practice}`;
-  $('dailyQuestion').innerHTML = `<strong>Something to reflect upon</strong>${extra[2]}`;
-  $('dailyAffirmation').textContent = extra[3];
+  const practice = actionFor(p, n, idx);
+  $('dailyPrinciple').textContent = p.name;
+  $('dailyMeaning').textContent = p.meaning;
+  $('dailyPractice').innerHTML = `<strong>Action to practise</strong>${practice}`;
+  $('dailyQuestion').innerHTML = `<strong>Something to reflect upon</strong>${p.question}`;
+  $('dailyAffirmation').textContent = p.affirmation;
   $('today').textContent = readableDate(d);
   $('todayLabel').textContent = d.toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short'});
-  $('readingTitle').textContent = p[0] + ' in practice';
-  $('readingHomeTitle').textContent = p[0] + ' in practice';
+  $('readingTitle').textContent = p.name + ' in practice';
+  $('readingHomeTitle').textContent = p.name + ' in practice';
   const intros = [
     'Recovery is built in ordinary moments, not only in dramatic decisions.',
     'We can begin again without waiting for perfect circumstances.',
     'Today offers a chance to respond differently to familiar challenges.',
     'Steady change often grows from quiet decisions made one day at a time.'
   ];
-  const body = intros[((Math.floor(n / PRINCIPLES.length) % intros.length)+intros.length)%intros.length] + ' ' + p[1] + ' We can ask for support, take one manageable step, and allow ourselves time to learn. We do not need to have everything worked out today.';
+  const body = intros[((Math.floor(n / PRINCIPLES.length) % intros.length)+intros.length)%intros.length] + ' ' + p.meaning + ' We can ask for support, take one manageable step, and allow ourselves time to learn. We do not need to have everything worked out today.';
   $('reading').textContent = body;
   $('preview').textContent = body.split('. ').slice(0,2).join('. ') + '.';
-  $('reflection').innerHTML = `<strong>Today’s practice:</strong> ${practice}<br><br><strong>Question:</strong> ${extra[2]}`;
+  refreshLibrary(n);
+  $('reflection').innerHTML = `<strong>Today’s practice:</strong> ${practice}<br><br><strong>Question:</strong> ${p.question}`;
+}
+function actionFor(p,n,idx){
+  const i=((n+Math.floor(n/PRINCIPLES.length)+idx)%p.actions.length+p.actions.length)%p.actions.length;
+  return p.actions[i];
+}
+function refreshLibrary(n){
+  if (!$('library').children.length) buildLibrary();
+  PRINCIPLES.forEach((p,i)=>{ $('action-'+i).textContent=actionFor(p,n,i); });
 }
 function buildLibrary(){
-  $('library').innerHTML = PRINCIPLES.map(([name,meaning,practice], idx) => `
-    <div class="card principle-card">
-      <div class="landscape-band" style="opacity:${0.9 - (idx % 4) * 0.08}"></div>
-      <div class="inner">
-        <div class="tagline">Spiritual principle</div>
-        <h3>${name}</h3>
-        <p>${meaning}</p>
-        <div class="practice"><strong>Practise today:</strong> ${practice}</div>
-      </div>
-    </div>`).join('');
+  $('library').innerHTML=PRINCIPLES.map((p,i)=>`<details class="principle-drop"><summary>${p.name}</summary><div class="principle-content"><h3>What does it mean?</h3><p>${p.meaning}</p><div class="practice action-box"><strong>Action to practise</strong><p id="action-${i}"></p></div></div></details>`).join('');
+  $('library').querySelectorAll('details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open) $('library').querySelectorAll('details[open]').forEach(other=>{if(other!==el) other.open=false;});}));
 }
 function show(page){
   document.querySelectorAll('.page').forEach(x => x.hidden = x.id !== page);
@@ -605,7 +609,7 @@ function tick(){
   if (!start) {
     $('clean').textContent = 'Your journey';
     $('clock').textContent = 'Set your recovery date';
-    $('sinceLine').textContent = 'Recovery is a daily, ongoing process.';
+    $('sinceLine').textContent = 'Recovery is a daily ongoing process built upon application of spiritual principles.';
     $('next').textContent = 'Every day matters';
     $('nextBadge').textContent = 'Awaiting start date';
     $('fill').style.width = '0%';
@@ -637,14 +641,13 @@ function tick(){
     coinSignature = sig;
     $('coins').innerHTML = shown.map(t => `
       <div class="medal ${now >= t.t ? 'earned' : ''}">
-        <div class="medal-disc">${t.k}</div>
+        <div class="medal-disc">${t.k}${now >= t.t ? '<span class="sparkle s1"></span><span class="sparkle s2"></span><span class="sparkle s3"></span>' : ''}</div>
         <div class="label">${t.l}</div>
       </div>`).join('');
   }
 }
 
 daily();
-buildLibrary();
 $('saveNote').addEventListener('click', () => {
   $('noteStatus').textContent = store.set('note.' + noteDay, $('journal').value) ? 'Saved on this device.' : 'Unable to save on this device.';
 });
