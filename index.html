@@ -1,7 +1,634 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081b28"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>The Journey</title><style>
-*{box-sizing:border-box}body{margin:0;background:#081b28;color:#f6f1e6;font:17px Calibri,'Trebuchet MS',system-ui,sans-serif}main{max-width:580px;margin:auto;padding:12px 15px 110px}header{text-align:center;padding:20px 0 8px;font-size:30px;font-weight:bold;color:#f3cf87}header img{width:44px;vertical-align:middle;margin-right:9px;border-radius:10px}h1,h2,h3,p{margin:0 0 12px}h2{font-size:23px;color:#f3cf87}p{line-height:1.55}small,.muted{color:#b8d0d1}section{border:1px solid #346165;border-radius:20px;background:linear-gradient(145deg,#153b40,#0b2534);padding:18px;margin:14px 0;box-shadow:0 8px 24px #0003}.hero{background:linear-gradient(0deg,#081b28 0%,#081b2840 70%),url('landscape.jpg') center/cover;min-height:320px;text-align:center;border:0;display:grid;place-items:center}.ring{border:3px solid #f3cf87;border-radius:50%;width:245px;height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#081b2899;box-shadow:0 0 22px #f3cf8760,inset 0 0 20px #e7bc5030;padding:16px}.big{font-size:42px;font-weight:bold;color:#ffe2a3;line-height:1.1;margin:12px 0;font-variant-numeric:tabular-nums}.tag{text-align:center;color:#f3cf87;font-style:italic}.bar{height:9px;border-radius:12px;background:#071b22;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4dc5ad,#f3cf87)}button,a.action{font:inherit;border:1px solid #d5b46f;border-radius:12px;background:#e5c480;color:#10252d;padding:10px 15px;text-decoration:none;display:inline-block;cursor:pointer}button.secondary{background:#123641;color:#f3cf87}nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#091e2bef;border-top:1px solid #356065;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{flex:1;max-width:116px;border:0;background:none;color:#b8d0d1;font-size:12px;padding:8px 2px}nav button b{display:block;font-size:23px;margin-bottom:4px}nav button.active{color:#ffe0a0} .coins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}.coin{width:72px;height:72px;border-radius:50%;border:4px double #8a8b86;display:grid;place-items:center;margin:0 auto 6px;background:#182c37;color:#adb9ba;font-weight:bold}.earned .coin{border-color:#f3cf87;color:#ffe2a3;background:radial-gradient(#75551e,#332b1d);box-shadow:0 0 14px #e5bd5b55}label{display:block;margin:12px 0 5px}input,select,textarea{width:100%;font:inherit;background:#081b28;color:#f6f1e6;border:1px solid #537477;border-radius:10px;padding:12px;color-scheme:dark}textarea{min-height:100px}a{color:#f3cf87}details{padding:12px 0;border-bottom:1px solid #346165}summary{cursor:pointer;color:#f3cf87;font-size:20px}details p{margin-top:12px} [hidden]{display:none!important}.links a{display:block;margin:12px 0}.art{width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:12px}button:focus-visible,a:focus-visible{outline:3px solid white}
-</style></head><body><main><header><img src="icon-192.png" alt="">The Journey</header><div id="home" class="page"><section class="hero"><div class="ring"><small>CLEAN TIME</small><div class="big" id="clean">Your journey</div><small id="clock">Set your recovery date</small></div></section><p class="tag">Recovery is a daily, ongoing process.</p><section><h2>Next celebration</h2><div id="next">Every day matters.</div><div class="bar"><i id="fill" style="width:0%"></i></div><small id="remain"></small></section><section><h2>One day at a time</h2><p>I can choose the next right action today. I do not need to solve tomorrow.</p></section><section><small>SPIRITUAL PRINCIPLE OF THE DAY</small><h2 id="dailyPrinciple"></h2><p id="dailyMeaning"></p><button class="secondary" data-go="principles">Explore principles</button></section><section><h2>Today's reading</h2><p id="preview"></p><button data-go="readings">Read today</button></section></div><div id="principles" class="page" hidden><section><h2>Spiritual principles</h2><p>Ideas to practise in everyday life, whatever your beliefs.</p><div id="library"></div></section></div><div id="readings" class="page" hidden><section><img class="art" src="landscape.jpg" alt="Sunrise over mountains"><small id="today"></small><h2 id="readingTitle"></h2><p id="reading"></p><p id="reflection"></p><small>Original reflection written for The Journey.</small></section><section class="links"><h2>Fellowship readings</h2><p>Official external resources (internet required).</p><a href="https://www.aa.org/daily-reflections" target="_blank" rel="noopener">AA — Daily Reflections</a><a href="https://ca.org/" target="_blank" rel="noopener">CA — official website and literature</a><a href="https://www.jftna.org/jft/" target="_blank" rel="noopener">NA — Just for Today</a><a href="https://na.org/" target="_blank" rel="noopener">NA — A Spiritual Principle a Day resources</a></section></div><div id="celebrations" class="page" hidden><section><h2>Celebrations</h2><p>Every day counts. These are personal celebration markers, not a measure of your worth.</p><div class="coins" id="coins"></div><p class="muted">Common recovery anniversaries; local AA, CA and NA practices may differ. Original digital medallions, not official fellowship tokens.</p></section></div><div id="my" class="page" hidden><section><h2>My Journey</h2><form id="settings"><label for="date">Recovery date and time</label><input id="date" type="datetime-local" required><label for="fellowship">Preferred fellowship</label><select id="fellowship"><option>Personal recovery</option><option>AA</option><option>CA</option><option>NA</option></select><button style="margin-top:16px">Save settings</button><p id="status" role="status"></p></form><small>Stored on this device only. Clearing browser data may remove settings.</small></section><section><h2>Daily reflection</h2><label for="journal">What am I grateful for today?</label><textarea id="journal"></textarea><button id="saveNote">Save today's note</button><p id="noteStatus" role="status"></p></section><section class="links"><h2>Support</h2><p>Reach out to someone you trust, your sponsor or a meeting. This independent app does not replace professional care. Alcohol or benzodiazepine withdrawal can be dangerous; seek medical advice before stopping if dependent.</p><a href="https://www.nhs.uk/live-well/addiction-support/">NHS addiction support</a><a href="https://www.alcoholics-anonymous.org.uk/">AA Great Britain</a><a href="https://www.cocaineanonymous.org.uk/">CA UK</a><a href="https://ukna.org/">NA UK</a></section></div></main><nav><button data-go="home" class="active"><b>⌂</b>Home</button><button data-go="principles"><b>◇</b>Principles</button><button data-go="readings"><b>▤</b>Readings</button><button data-go="celebrations"><b>◎</b>Celebrations</button><button data-go="my"><b>♡</b>My Journey</button></nav><script>
-const $=id=>document.getElementById(id);const P=[['Honesty','Seeing ourselves and our circumstances clearly.','Tell someone you trust one thing you have been avoiding.'],['Hope','Making room for the possibility of change.','Notice one small sign that things can be different.'],['Faith','Trusting the process without needing every answer.','Take one helpful action even without certainty.'],['Courage','Taking a worthwhile step even when afraid.','Make the call or have the conversation you have been postponing.'],['Integrity','Bringing our actions into line with our values.','Keep one promise you have made today.'],['Willingness','Being open to a different way of living.','Try one suggestion from a trusted person.'],['Humility','Recognising that we do not have all the answers.','Listen without preparing your reply.'],['Service','Offering help without expecting a reward.','Do something useful for someone else.'],['Acceptance','Acknowledging reality without having to approve of it.','Name one thing you cannot control and one thing you can.'],['Gratitude','Noticing what is present rather than only what is missing.','Write down three ordinary things you appreciate.'],['Patience','Allowing change to take the time it needs.','Give yourself permission to make progress slowly.'],['Forgiveness','Making room to move forward without denying harm.','Consider one resentment you can discuss safely.'],['Responsibility','Owning our choices without taking on everyone else’s.','Complete one manageable task you have neglected.'],['Compassion','Responding to suffering with kindness.','Speak to yourself as you would to a friend.'],['Perseverance','Returning to helpful actions even after difficulty.','Repeat one recovery habit that has helped before.'],['Surrender','Letting go of the struggle to control everything.','Ask for help with something you cannot manage alone.']];
-const store={get(k){try{return localStorage.getItem('journey.'+k)||''}catch{return ''}},set(k,v){try{localStorage.setItem('journey.'+k,v);return true}catch{return false}}};let start=store.get('start');$('date').value=start;$('fellowship').value=store.get('fellowship')||'Personal recovery';function dayKey(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}function daily(){const d=new Date();const n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/86400000);const p=P[n%P.length];$('dailyPrinciple').textContent=p[0];$('dailyMeaning').textContent=p[1];$('today').textContent=d.toLocaleDateString('en-GB',{dateStyle:'full'});$('readingTitle').textContent=p[0]+' in practice';const intros=['Recovery is built in ordinary moments, not only in dramatic decisions.','We can begin again without waiting for the perfect circumstances.','Today offers a chance to respond differently to familiar challenges.'];const r=intros[Math.floor(n/P.length)%intros.length]+' '+p[1]+' We can ask for support, take a manageable step and allow ourselves time to learn. We need not have everything worked out today.';$('reading').textContent=r;$('preview').textContent=r.split('. ')[0]+'.';$('reflection').textContent='Today’s practice: '+p[2];}daily();$('library').innerHTML=P.map(p=>`<details><summary>${p[0]}</summary><p>${p[1]}</p><p><strong>Practise today:</strong> ${p[2]}</p></details>`).join('');let noteDay=dayKey();$('journal').value=store.get('note.'+noteDay);$('saveNote').onclick=()=>{$('noteStatus').textContent=store.set('note.'+noteDay,$('journal').value)?'Saved on this device.':'Unable to save on this device.'};function show(page){document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==page);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.go===page));window.scrollTo(0,0)}document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));$('settings').onsubmit=e=>{e.preventDefault();const v=$('date').value;if(!Number.isFinite(new Date(v).getTime())||new Date(v)>new Date()){ $('status').textContent='Choose a recovery date that is not in the future.';return}if(!store.set('start',v)){ $('status').textContent='Unable to save on this device.';return}start=v;store.set('fellowship',$('fellowship').value);$('status').textContent='Saved.';tick();show('home')};
-function targets(s){const list=[[1,'24 hours','24h'],[30,'30 days','30d'],[60,'60 days','60d'],[90,'90 days','90d']].map(([d,l,k])=>({t:s.getTime()+d*86400000,l,k}));for(const m of [6,9,12,18,...Array.from({length:99},(_,i)=>(i+2)*12)]){let d=new Date(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));list.push({t:d.getTime(),l:m%12===0?`${m/12} year${m===12?'':'s'}`:`${m} months`,k:m%12===0?`${m/12}y`:`${m}m`})}return list.sort((a,b)=>a.t-b.t)}let coinSignature='';function tick(){if(dayKey()!==noteDay){noteDay=dayKey();daily();$('journal').value=store.get('note.'+noteDay)}if(!start){$('coins').textContent='Set your recovery date to begin.';return}const s=new Date(start),now=Date.now(),sec=Math.max(0,Math.floor((now-s)/1000)),days=Math.floor(sec/86400);$('clean').textContent=days+' '+(days===1?'day':'days');$('clock').textContent=`${Math.floor(sec/3600)%24}h ${Math.floor(sec/60)%60}m ${sec%60}s`;const ts=targets(s),n=ts.find(t=>t.t>now);$('next').textContent=n?n.l:'Keep going, one day at a time';$('fill').style.width=n?Math.min(100,Math.max(0,(now-s)/(n.t-s)*100))+'%':'100%';$('remain').textContent=n?`${Math.ceil((n.t-now)/86400000)} days or less remaining`:'';const shown=ts.slice(0,Math.max(12,ts.findIndex(t=>t.t>now)+2));const sig=shown.map(t=>`${t.k}:${now>=t.t}`).join(',');if(sig!==coinSignature){coinSignature=sig;$('coins').innerHTML=shown.map(t=>`<div class="${now>=t.t?'earned':''}"><div class="coin">${t.k}</div><small>${t.l}</small></div>`).join('')}}tick();setInterval(tick,1000);if(!start)show('my');if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>The Journey</title>
+<style>
+:root{
+  --bg:#081822;
+  --bg2:#0d2633;
+  --panel:#102633cc;
+  --panel-strong:#122d3bcc;
+  --line:#2f5a65;
+  --text:#f6f0e2;
+  --muted:#b9cbcf;
+  --gold:#efc779;
+  --gold-soft:#f9e2af;
+  --teal:#59c2b3;
+  --teal-soft:#8ee6da;
+  --red:#8f342f;
+  --green:#2d8d6c;
+  --shadow:0 20px 50px rgba(0,0,0,.28);
+  --radius:24px;
+  --heroImage:url('landscape.jpg');
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(242,198,112,.18), transparent 23%),
+    radial-gradient(circle at 15% 0%, rgba(89,194,179,.18), transparent 18%),
+    linear-gradient(180deg,#081822 0%,#0b1f2d 38%,#081721 100%);
+  color:var(--text);
+  font:16px/1.45 Calibri, 'Trebuchet MS', system-ui, sans-serif;
+}
+body[data-scene="morning"]{--accentGlow:rgba(239,199,121,.22)}
+body[data-scene="day"]{--accentGlow:rgba(132,232,225,.18)}
+body[data-scene="evening"]{--accentGlow:rgba(219,151,102,.21)}
+body[data-scene="night"]{--accentGlow:rgba(136,173,230,.17)}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background:
+    linear-gradient(180deg, rgba(4,13,20,.16), rgba(4,12,18,.6) 48%, rgba(5,12,18,.9)),
+    var(--heroImage) center top / cover no-repeat;
+  opacity:.44;
+  pointer-events:none;
+  z-index:-3;
+  filter:saturate(1.1);
+}
+body::after{
+  content:"";
+  position:fixed; inset:0;
+  background:
+    linear-gradient(180deg, transparent, rgba(5,12,18,.25) 38%, rgba(5,12,18,.7) 100%),
+    radial-gradient(circle at 75% 15%, var(--accentGlow), transparent 26%);
+  z-index:-2;
+  pointer-events:none;
+}
+main{max-width:620px;margin:0 auto;padding:18px 16px 120px}
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;margin:6px 0 18px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:48px;height:48px;border-radius:16px;flex:0 0 auto;
+  box-shadow:0 10px 26px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.title-wrap small{display:block;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-size:11px;margin-bottom:3px}
+.title{font-size:31px;line-height:1;font-weight:700;color:var(--gold-soft)}
+.ghost-btn{border:1px solid rgba(239,199,121,.35);border-radius:999px;background:rgba(8,24,34,.35);color:var(--gold-soft);padding:10px 14px;backdrop-filter:blur(7px);box-shadow:var(--shadow)}
+.page{animation:fade .25s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{
+  background:linear-gradient(180deg, rgba(17,37,49,.85), rgba(11,28,37,.88));
+  border:1px solid rgba(100,140,145,.28);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  margin:14px 0;
+  overflow:hidden;
+  position:relative;
+  backdrop-filter:blur(8px);
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(145deg, rgba(255,255,255,.04), transparent 22%, transparent 78%, rgba(255,255,255,.03));
+  pointer-events:none;
+}
+.hero{
+  min-height:368px;
+  display:grid;align-items:end;
+  background:
+    linear-gradient(180deg, rgba(9,21,31,.08), rgba(9,21,31,.42) 48%, rgba(7,17,24,.9) 100%),
+    linear-gradient(0deg, rgba(8,24,34,.34), rgba(8,24,34,0)),
+    var(--heroImage) center/cover no-repeat;
+  padding:24px;
+}
+.hero .scene-copy{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:1}
+.overline{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.scene-copy em{font-style:italic;color:var(--gold-soft);opacity:.85}
+.ring-wrap{display:grid;place-items:center;padding:6px 0 8px;z-index:1}
+.ring{
+  width:262px;height:262px;border-radius:50%;position:relative;display:grid;place-items:center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(243,207,135,.16), transparent 34%),
+    conic-gradient(from -90deg, rgba(255,255,255,.09), rgba(255,255,255,0) 22%, rgba(255,255,255,.04) 42%, rgba(255,255,255,0) 65%, rgba(255,255,255,.08));
+  box-shadow:0 0 0 1px rgba(239,199,121,.2), 0 0 0 10px rgba(239,199,121,.03), 0 24px 45px rgba(0,0,0,.28);
+}
+.ring::before{
+  content:"";position:absolute;inset:12px;border-radius:50%;
+  background:linear-gradient(180deg, rgba(5,17,25,.78), rgba(13,29,39,.95));
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:inset 0 0 35px rgba(239,199,121,.05);
+}
+.ring::after{
+  content:"";position:absolute;inset:-2px;border-radius:50%;
+  border:2px solid rgba(239,199,121,.58);
+  mask:conic-gradient(from -35deg, #0000 0 20%, #000 20% 78%, #0000 78% 100%);
+  -webkit-mask:conic-gradient(from -35deg, #0000 0 20%, #000 20% 78%, #0000 78% 100%);
+  box-shadow:0 0 26px rgba(239,199,121,.25);
+}
+.ring-inner{position:relative;z-index:1;width:100%;padding:24px 30px;text-align:center}
+.ring small{color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.clean-main{font-size:44px;line-height:1.06;font-weight:700;color:var(--gold-soft);margin:12px 0 8px;font-variant-numeric:tabular-nums;text-wrap:balance}
+.clean-sub{font-size:16px;color:var(--text);opacity:.96;margin-bottom:7px;font-variant-numeric:tabular-nums}
+.clean-tiny{font-size:13px;color:var(--muted)}
+.quote{
+  text-align:center;color:var(--gold-soft);font-style:italic;
+  margin:16px auto 10px; max-width:34ch; font-size:17px;
+}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.section-head h2{margin:0;font-size:24px;color:var(--gold-soft);line-height:1.08}
+.section-head .mini{font-size:12px;color:var(--muted)}
+.progress-shell{margin-top:14px}
+.milestone-name{font-size:30px;line-height:1.05;font-weight:700;color:#fff0c7;margin:4px 0 12px}
+.progress-track{
+  height:18px;border-radius:999px;overflow:hidden;position:relative;background:#2a1b1b;
+  border:1px solid rgba(255,255,255,.06);box-shadow:inset 0 2px 8px rgba(0,0,0,.3);
+}
+.progress-track .red{position:absolute;inset:0;background:linear-gradient(180deg,#7f2f2e,#651f1f)}
+.progress-track .green{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#51c3a3,#2f8a6b);box-shadow:0 0 18px rgba(81,195,163,.18)}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-top:9px;color:var(--muted);font-size:13px;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(239,199,121,.18);font-size:12px;color:var(--text)}
+.landscape-band{height:88px;border-radius:16px;margin:0 0 14px;background:
+  linear-gradient(180deg, rgba(7,18,26,.1), rgba(7,18,26,.45) 60%, rgba(7,18,26,.72)),
+  var(--heroImage) center/cover no-repeat;
+  border:1px solid rgba(255,255,255,.05);
+}
+.principle-word{font-size:34px;line-height:1.05;font-weight:700;color:var(--gold-soft);margin:2px 0 8px}
+.practice{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:var(--text)}
+.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;border:1px solid rgba(239,199,121,.3);border-radius:14px;padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:linear-gradient(180deg,#efc779,#dab15b);color:#10252d;box-shadow:0 10px 22px rgba(0,0,0,.22)}
+.btn.secondary{background:rgba(255,255,255,.04);color:var(--gold-soft)}
+.reading-preview{color:var(--text);font-size:18px;line-height:1.55}
+.reading-title{font-size:28px;color:var(--gold-soft);margin:4px 0 12px;line-height:1.1}
+.principles-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.principle-card{padding:0;overflow:hidden}
+.principle-card .inner{padding:16px 18px 18px}
+.principle-card h3{margin:0 0 8px;font-size:28px;color:var(--gold-soft)}
+.principle-card p{margin:0 0 10px}
+.principle-card .tagline{font-size:13px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.reading-main p{margin:0 0 14px}
+.external-links a{display:block;padding:14px 15px;margin:10px 0;border-radius:16px;text-decoration:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:var(--gold-soft)}
+.coins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.medal{text-align:center}
+.medal-disc{
+  width:94px;height:94px;border-radius:50%;margin:0 auto 9px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), rgba(255,255,255,0) 26%), linear-gradient(180deg,#2b3640,#171d22);
+  border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 0 18px rgba(255,255,255,.03), 0 16px 24px rgba(0,0,0,.24);
+  color:#b2c5cb;font-weight:700;font-size:24px;
+}
+.medal-disc::before,.medal-disc::after{content:"";position:absolute;top:-7px;width:22px;height:28px;background:linear-gradient(180deg,#b89b54,#7c6534);border-radius:7px 7px 2px 2px;z-index:-1}
+.medal-disc::before{left:24px;transform:rotate(-8deg)}
+.medal-disc::after{right:24px;transform:rotate(8deg)}
+.medal.earned .medal-disc{
+  background:radial-gradient(circle at 35% 28%, rgba(255,255,255,.35), rgba(255,255,255,.04) 28%, rgba(0,0,0,.02) 65%), linear-gradient(180deg,#f4d999,#a97a2a 72%,#6c4e1b);
+  color:#31220a;border-color:rgba(255,227,179,.68);box-shadow:0 0 0 2px rgba(239,199,121,.14), 0 18px 28px rgba(0,0,0,.26), 0 0 24px rgba(239,199,121,.12);
+}
+.medal .label{font-size:13px;color:var(--muted);line-height:1.2}
+.form-row{display:grid;gap:12px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input,select,textarea{
+  width:100%;font:inherit;color:var(--text);background:rgba(4,15,22,.64);border:1px solid rgba(93,126,132,.55);
+  border-radius:15px;padding:13px 14px;outline:none;color-scheme:dark;
+}
+textarea{min-height:140px;resize:vertical}
+.status{margin-top:10px;color:var(--gold-soft);font-size:14px}
+.help{font-size:13px;color:var(--muted)}
+nav.bottom{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, rgba(5,12,18,0), rgba(5,12,18,.55) 15%, rgba(5,12,18,.92));
+}
+.nav-shell{
+  width:min(620px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px;border-radius:22px;
+  background:rgba(10,27,37,.82);border:1px solid rgba(85,121,127,.34);backdrop-filter:blur(10px);box-shadow:var(--shadow);
+}
+nav button{
+  border:0;background:none;color:var(--muted);padding:10px 6px;border-radius:18px;cursor:pointer;font:inherit;min-height:62px;
+}
+nav button .icon{display:block;font-size:22px;line-height:1;margin-bottom:5px}
+nav button .text{display:block;font-size:12px}
+nav button.active{background:linear-gradient(180deg, rgba(239,199,121,.16), rgba(239,199,121,.08));color:var(--gold-soft);box-shadow:inset 0 0 0 1px rgba(239,199,121,.18)}
+a{color:var(--gold-soft)}
+[hidden]{display:none!important}
+@media (min-width:560px){
+  .principles-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  main{padding:14px 12px 118px}
+  .hero{padding:18px;min-height:344px}
+  .ring{width:236px;height:236px}
+  .clean-main{font-size:38px}
+  .milestone-name{font-size:26px}
+  .title{font-size:28px}
+  .medal-disc{width:82px;height:82px;font-size:22px}
+  .coins-grid{gap:12px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="header">
+    <div class="brand">
+      <img src="icon-192.png" alt="The Journey icon" class="logo">
+      <div class="title-wrap">
+        <small>Recovery • Commitment • Growth</small>
+        <div class="title">The Journey</div>
+      </div>
+    </div>
+    <button class="ghost-btn" id="jumpToSettings" type="button">Settings</button>
+  </header>
+
+  <section id="home" class="page">
+    <div class="card hero">
+      <div class="scene-copy">
+        <div>
+          <div class="overline">The Journey</div>
+          <em id="sceneLabel">Golden morning</em>
+        </div>
+        <div class="chip" id="todayLabel">Today</div>
+      </div>
+      <div class="ring-wrap">
+        <div class="ring">
+          <div class="ring-inner">
+            <small>Clean time</small>
+            <div class="clean-main" id="clean">Your journey</div>
+            <div class="clean-sub" id="clock">Set your recovery date</div>
+            <div class="clean-tiny" id="sinceLine">Recovery is a daily, ongoing process.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="quote">“Recovery is a daily, ongoing process.”</p>
+
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <div class="overline">Next celebration</div>
+          <h2>Your path ahead</h2>
+        </div>
+        <div class="chip" id="nextBadge">Every day matters</div>
+      </div>
+      <div class="milestone-name" id="next">Every day matters</div>
+      <div class="progress-shell">
+        <div class="progress-track">
+          <div class="red"></div>
+          <div class="green" id="fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="progress-meta">
+        <span id="remain">Set your recovery date to begin.</span>
+        <span id="progressPct">0%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="landscape-band"></div>
+      <div class="overline">Spiritual principle of the day</div>
+      <div class="principle-word" id="dailyPrinciple">Hope</div>
+      <p id="dailyMeaning">Making room for the possibility of change.</p>
+      <div class="practice" id="dailyPractice"></div>
+      <div class="button-row">
+        <button class="btn secondary" data-go="principles" type="button">Explore principles</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <div class="overline">Today’s reading</div>
+          <h2 id="readingHomeTitle">A new day</h2>
+        </div>
+        <div class="chip">Daily reflection</div>
+      </div>
+      <p class="reading-preview" id="preview"></p>
+      <div class="button-row">
+        <button class="btn primary" data-go="readings" type="button">Read today</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="principles" class="page" hidden>
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <div class="overline">Spiritual principles</div>
+          <h2>Ideas to practise in daily life</h2>
+        </div>
+      </div>
+      <p class="help">A gentle library of guiding principles for recovery, regardless of belief or background.</p>
+    </div>
+    <div class="principles-grid" id="library"></div>
+  </section>
+
+  <section id="readings" class="page" hidden>
+    <div class="card reading-main">
+      <div class="landscape-band"></div>
+      <div class="overline" id="today"></div>
+      <div class="reading-title" id="readingTitle"></div>
+      <p id="reading"></p>
+      <div class="practice" id="reflection"></div>
+      <p class="help">Original reflection written for The Journey.</p>
+    </div>
+    <div class="card external-links">
+      <div class="section-head">
+        <div>
+          <div class="overline">Official fellowship resources</div>
+          <h2>External daily readings</h2>
+        </div>
+      </div>
+      <p class="help">These links open official external resources and require an internet connection.</p>
+      <a href="https://www.aa.org/daily-reflections" target="_blank" rel="noopener">AA — Daily Reflections</a>
+      <a href="https://ca.org/a-quiet-peace/" target="_blank" rel="noopener">CA — A Quiet Peace</a>
+      <a href="https://www.jftna.org/jft/" target="_blank" rel="noopener">NA — Just for Today</a>
+      <a href="https://na.org/daily-meditations/spad/" target="_blank" rel="noopener">NA — A Spiritual Principle a Day</a>
+    </div>
+  </section>
+
+  <section id="celebrations" class="page" hidden>
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <div class="overline">Celebrations</div>
+          <h2>Your recovery milestones</h2>
+        </div>
+      </div>
+      <p class="help">Personal celebration markers honouring progress. They are not official AA, CA or NA tokens.</p>
+      <div class="coins-grid" id="coins"></div>
+    </div>
+  </section>
+
+  <section id="my" class="page" hidden>
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <div class="overline">My Journey</div>
+          <h2>Personal settings</h2>
+        </div>
+      </div>
+      <form id="settings">
+        <div class="form-row">
+          <div>
+            <label for="date">Recovery date and time</label>
+            <input id="date" type="datetime-local" required>
+          </div>
+          <div>
+            <label for="fellowship">Preferred fellowship</label>
+            <select id="fellowship">
+              <option>Personal recovery</option>
+              <option>AA</option>
+              <option>CA</option>
+              <option>NA</option>
+            </select>
+          </div>
+        </div>
+        <div class="button-row">
+          <button class="btn primary" type="submit">Save settings</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </form>
+      <p class="help">Stored only on this device. Clearing your browser data may remove your settings.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <div class="overline">Daily reflection</div>
+          <h2>What am I grateful for today?</h2>
+        </div>
+      </div>
+      <label for="journal">Journal entry</label>
+      <textarea id="journal" placeholder="A simple thought, gratitude, prayer, or honest reflection..."></textarea>
+      <div class="button-row">
+        <button class="btn secondary" id="saveNote" type="button">Save today’s note</button>
+      </div>
+      <p class="status" id="noteStatus" role="status"></p>
+    </div>
+
+    <div class="card external-links">
+      <div class="section-head">
+        <div>
+          <div class="overline">Support</div>
+          <h2>Helpful resources</h2>
+        </div>
+      </div>
+      <p class="help">This independent app supports recovery but does not replace meetings, sponsors, medical care or crisis support. Alcohol or benzodiazepine withdrawal can be dangerous; seek medical advice before stopping if dependent.</p>
+      <a href="https://www.nhs.uk/live-well/addiction-support/" target="_blank" rel="noopener">NHS addiction support</a>
+      <a href="https://www.alcoholics-anonymous.org.uk/" target="_blank" rel="noopener">AA Great Britain</a>
+      <a href="https://www.cocaineanonymous.org.uk/" target="_blank" rel="noopener">CA UK</a>
+      <a href="https://ukna.org/" target="_blank" rel="noopener">NA UK</a>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <div class="nav-shell">
+    <button data-go="home" class="active" type="button"><span class="icon">⌂</span><span class="text">Home</span></button>
+    <button data-go="principles" type="button"><span class="icon">◇</span><span class="text">Principles</span></button>
+    <button data-go="readings" type="button"><span class="icon">▤</span><span class="text">Readings</span></button>
+    <button data-go="celebrations" type="button"><span class="icon">◎</span><span class="text">Celebrate</span></button>
+    <button data-go="my" type="button"><span class="icon">♡</span><span class="text">My Journey</span></button>
+  </div>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+const PRINCIPLES = [
+  ['Honesty','Seeing ourselves and our circumstances clearly.','Tell someone you trust one thing you have been avoiding.'],
+  ['Hope','Making room for the possibility of change.','Notice one small sign that things can be different.'],
+  ['Faith','Trusting the process without needing every answer.','Take one helpful action even without certainty.'],
+  ['Courage','Taking a worthwhile step even when afraid.','Make the call or have the conversation you have been postponing.'],
+  ['Integrity','Bringing our actions into line with our values.','Keep one promise you have made today.'],
+  ['Willingness','Being open to a different way of living.','Try one suggestion from a trusted person.'],
+  ['Humility','Recognising that we do not have all the answers.','Listen without preparing your reply.'],
+  ['Service','Offering help without expecting a reward.','Do something useful for someone else.'],
+  ['Acceptance','Acknowledging reality without having to approve of it.','Name one thing you cannot control and one thing you can.'],
+  ['Gratitude','Noticing what is present rather than only what is missing.','Write down three ordinary things you appreciate.'],
+  ['Patience','Allowing change to take the time it needs.','Give yourself permission to make progress slowly.'],
+  ['Forgiveness','Making room to move forward without denying harm.','Consider one resentment you can discuss safely.'],
+  ['Responsibility','Owning our choices without taking on everyone else’s.','Complete one manageable task you have neglected.'],
+  ['Compassion','Responding to suffering with kindness.','Speak to yourself as you would to a friend.'],
+  ['Perseverance','Returning to helpful actions even after difficulty.','Repeat one recovery habit that has helped before.'],
+  ['Surrender','Letting go of the struggle to control everything.','Ask for help with something you cannot manage alone.']
+];
+const store = {
+  get(k){ try { return localStorage.getItem('journey.' + k) || ''; } catch { return ''; } },
+  set(k,v){ try { localStorage.setItem('journey.' + k, v); return true; } catch { return false; } }
+};
+let start = store.get('start');
+$('date').value = start;
+$('fellowship').value = store.get('fellowship') || 'Personal recovery';
+let noteDay = '';
+let coinSignature = '';
+
+const sceneMap = {
+  morning:'Golden morning',
+  day:'Clear daylight',
+  evening:'Amber evening',
+  night:'Quiet night'
+};
+function setScene(){
+  const h = new Date().getHours();
+  let scene = 'morning';
+  if (h >= 11 && h < 17) scene = 'day';
+  else if (h >= 17 && h < 21) scene = 'evening';
+  else if (h >= 21 || h < 5) scene = 'night';
+  document.body.dataset.scene = scene;
+  $('sceneLabel').textContent = sceneMap[scene];
+}
+function dayKey(){
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+}
+function ordinal(n){
+  const s = ['th','st','nd','rd'], v = n % 100;
+  return n + (s[(v-20)%10] || s[v] || s[0]);
+}
+function readableDate(d){
+  return d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+}
+function monthsAndDays(from, to){
+  let a = new Date(from), b = new Date(to);
+  let months = (b.getFullYear()-a.getFullYear())*12 + (b.getMonth()-a.getMonth());
+  let anchor = new Date(a); anchor.setMonth(anchor.getMonth()+months);
+  if (anchor > b) { months--; anchor = new Date(a); anchor.setMonth(anchor.getMonth()+months); }
+  const days = Math.floor((b - anchor) / 86400000);
+  return { months, days };
+}
+function daily(){
+  const d = new Date();
+  const n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(),0,1)) / 86400000);
+  const p = PRINCIPLES[n % PRINCIPLES.length];
+  $('dailyPrinciple').textContent = p[0];
+  $('dailyMeaning').textContent = p[1];
+  $('dailyPractice').innerHTML = `<strong>Practise today:</strong> ${p[2]}`;
+  $('today').textContent = readableDate(d);
+  $('todayLabel').textContent = d.toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short'});
+  $('readingTitle').textContent = p[0] + ' in practice';
+  $('readingHomeTitle').textContent = p[0] + ' in practice';
+  const intros = [
+    'Recovery is built in ordinary moments, not only in dramatic decisions.',
+    'We can begin again without waiting for perfect circumstances.',
+    'Today offers a chance to respond differently to familiar challenges.',
+    'Steady change often grows from quiet decisions made one day at a time.'
+  ];
+  const body = intros[Math.floor(n / PRINCIPLES.length) % intros.length] + ' ' + p[1] + ' We can ask for support, take one manageable step, and allow ourselves time to learn. We do not need to have everything worked out today.';
+  $('reading').textContent = body;
+  $('preview').textContent = body.split('. ').slice(0,2).join('. ') + '.';
+  $('reflection').innerHTML = `<strong>Today’s practice:</strong> ${p[2]}<br><br><strong>Question:</strong> What would this principle look like in one concrete action today?`;
+}
+function buildLibrary(){
+  $('library').innerHTML = PRINCIPLES.map(([name,meaning,practice], idx) => `
+    <div class="card principle-card">
+      <div class="landscape-band" style="opacity:${0.9 - (idx % 4) * 0.08}"></div>
+      <div class="inner">
+        <div class="tagline">Spiritual principle</div>
+        <h3>${name}</h3>
+        <p>${meaning}</p>
+        <div class="practice"><strong>Practise today:</strong> ${practice}</div>
+      </div>
+    </div>`).join('');
+}
+function show(page){
+  document.querySelectorAll('.page').forEach(x => x.hidden = x.id !== page);
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x.dataset.go === page));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+$('jumpToSettings').addEventListener('click', () => show('my'));
+
+$('settings').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('date').value;
+  const dt = new Date(v);
+  if (!Number.isFinite(dt.getTime()) || dt > new Date()) {
+    $('status').textContent = 'Choose a recovery date that is not in the future.';
+    return;
+  }
+  if (!store.set('start', v)) {
+    $('status').textContent = 'Unable to save on this device.';
+    return;
+  }
+  start = v;
+  store.set('fellowship', $('fellowship').value);
+  $('status').textContent = 'Saved.';
+  tick();
+  show('home');
+});
+
+function targets(s){
+  const list = [[1,'24 hours','24h'],[30,'30 days','30d'],[60,'60 days','60d'],[90,'90 days','90d']].map(([d,l,k]) => ({t: s.getTime() + d*86400000, l, k}));
+  for (const m of [6,9,12,18,24,36,48,60,72,84,96,108,120]) {
+    let d = new Date(s), day = d.getDate();
+    d.setDate(1); d.setMonth(d.getMonth() + m);
+    const last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+    d.setDate(Math.min(day, last));
+    list.push({t:d.getTime(), l:m%12===0 ? `${m/12} year${m===12?'':'s'}` : `${m} months`, k:m%12===0 ? `${m/12}y` : `${m}m`});
+  }
+  return list.sort((a,b) => a.t-b.t);
+}
+
+function tick(){
+  setScene();
+  const newDay = dayKey();
+  if (newDay !== noteDay) {
+    noteDay = newDay;
+    daily();
+    $('journal').value = store.get('note.' + noteDay);
+  }
+  if (!start) {
+    $('clean').textContent = 'Your journey';
+    $('clock').textContent = 'Set your recovery date';
+    $('sinceLine').textContent = 'Recovery is a daily, ongoing process.';
+    $('next').textContent = 'Every day matters';
+    $('nextBadge').textContent = 'Awaiting start date';
+    $('fill').style.width = '0%';
+    $('remain').textContent = 'Set your recovery date to begin.';
+    $('progressPct').textContent = '0%';
+    $('coins').innerHTML = '<p class="help" style="grid-column:1/-1;margin:0">Set your recovery date to reveal your celebration path.</p>';
+    return;
+  }
+  const s = new Date(start), now = Date.now();
+  const sec = Math.max(0, Math.floor((now - s) / 1000));
+  const totalDays = Math.floor(sec / 86400);
+  const md = monthsAndDays(s, new Date(now));
+  $('clean').textContent = md.months >= 1 ? `${md.months} month${md.months===1?'':'s'} ${md.days ? `• ${md.days} day${md.days===1?'':'s'}` : ''}` : `${totalDays} day${totalDays===1?'':'s'}`;
+  $('clock').textContent = `${Math.floor(sec/3600)%24}h ${Math.floor(sec/60)%60}m ${sec%60}s`;
+  $('sinceLine').textContent = `Since ${readableDate(s)}`;
+
+  const ts = targets(s);
+  const n = ts.find(t => t.t > now);
+  const pct = n ? Math.min(100, Math.max(0, ((now-s)/(n.t-s))*100)) : 100;
+  $('next').textContent = n ? n.l : 'Keep going, one day at a time';
+  $('nextBadge').textContent = n ? `Next: ${n.k}` : 'Ongoing journey';
+  $('fill').style.width = pct + '%';
+  $('remain').textContent = n ? `${Math.ceil((n.t-now)/86400000)} day${Math.ceil((n.t-now)/86400000)===1?'':'s'} or less remaining` : 'A beautiful thing has happened: the next milestone is simply today.';
+  $('progressPct').textContent = `${Math.round(pct)}%`;
+
+  const shown = ts.slice(0, Math.max(12, ts.findIndex(t => t.t > now) + 3));
+  const sig = shown.map(t => `${t.k}:${now >= t.t}`).join(',');
+  if (sig !== coinSignature) {
+    coinSignature = sig;
+    $('coins').innerHTML = shown.map(t => `
+      <div class="medal ${now >= t.t ? 'earned' : ''}">
+        <div class="medal-disc">${t.k}</div>
+        <div class="label">${t.l}</div>
+      </div>`).join('');
+  }
+}
+
+daily();
+buildLibrary();
+$('saveNote').addEventListener('click', () => {
+  $('noteStatus').textContent = store.set('note.' + noteDay, $('journal').value) ? 'Saved on this device.' : 'Unable to save on this device.';
+});
+setScene();
+tick();
+setInterval(tick, 1000);
+if (!start) show('my');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+</body>
+</html>
