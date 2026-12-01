@@ -225,6 +225,22 @@ a{color:var(--gold-soft)}
   .medal-disc{width:82px;height:82px;font-size:22px}
   .coins-grid{gap:12px}
 }
+
+body[data-scene="morning"]{--heroImage:url('scene-morning.jpg')}
+body[data-scene="day"]{--heroImage:url('scene-day.jpg')}
+body[data-scene="evening"]{--heroImage:url('scene-evening.jpg')}
+body[data-scene="night"]{--heroImage:url('scene-night.jpg')}
+.hero{background-position:center,center,center;min-height:355px}
+.daily-focus{padding:0 20px 22px;border-color:#b59a64;box-shadow:0 12px 36px #0005,0 0 24px #eac67a12}
+.daily-focus .landscape-band{height:180px;margin:0 -20px 21px;border:0;border-radius:0;background-image:linear-gradient(0deg,#102633 0%,transparent 60%),var(--heroImage)}
+.daily-focus .overline{text-align:center;color:#e3c998;letter-spacing:.15em}
+.daily-focus .principle-word{text-align:center;font-size:44px;margin:9px 0 12px}
+.daily-focus #dailyMeaning{text-align:center;font-size:19px;line-height:1.5}
+.daily-focus .practice{border-left:2px solid #d3b46c;padding:14px;line-height:1.55}
+.daily-focus .practice strong{display:block;color:#f9e2af;margin-bottom:5px}
+.affirmation{text-align:center;font-style:italic;color:#f9e2af;padding:16px 0 0;margin-bottom:0;line-height:1.5}
+.daily-focus .button-row{justify-content:center}
+@media(prefers-reduced-motion:reduce){.page{animation:none}*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -263,6 +279,19 @@ a{color:var(--gold-soft)}
 
     <p class="quote">“Recovery is a daily, ongoing process.”</p>
 
+    <div class="card daily-focus">
+      <div class="landscape-band" role="img" aria-label="Atmospheric landscape"></div>
+      <div class="overline">Spiritual principle of the day</div>
+      <div class="principle-word" id="dailyPrinciple">Hope</div>
+      <p id="dailyMeaning">Making room for the possibility of change.</p>
+      <div class="practice" id="dailyPractice"></div>
+      <div class="practice" id="dailyQuestion"></div>
+      <p class="affirmation" id="dailyAffirmation"></p>
+      <div class="button-row">
+        <button class="btn secondary" data-go="principles" type="button">Explore principles</button>
+      </div>
+    </div>
+
     <div class="card">
       <div class="section-head">
         <div>
@@ -281,17 +310,6 @@ a{color:var(--gold-soft)}
       <div class="progress-meta">
         <span id="remain">Set your recovery date to begin.</span>
         <span id="progressPct">0%</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="landscape-band"></div>
-      <div class="overline">Spiritual principle of the day</div>
-      <div class="principle-word" id="dailyPrinciple">Hope</div>
-      <p id="dailyMeaning">Making room for the possibility of change.</p>
-      <div class="practice" id="dailyPractice"></div>
-      <div class="button-row">
-        <button class="btn secondary" data-go="principles" type="button">Explore principles</button>
       </div>
     </div>
 
@@ -453,6 +471,7 @@ const PRINCIPLES = [
   ['Perseverance','Returning to helpful actions even after difficulty.','Repeat one recovery habit that has helped before.'],
   ['Surrender','Letting go of the struggle to control everything.','Ask for help with something you cannot manage alone.']
 ];
+const DAILY_EXTRAS = [["Write down something you have been minimising, without judging yourself.", "Correct a small misunderstanding instead of letting it stand.", "Where might I be telling myself only part of the story?", "Today I can be truthful without being cruel."], ["Remember a time when something improved that you thought never would.", "Ask someone in recovery what helped them through a difficult day.", "What possibility can I leave open today?", "Today I make room for possibility."], ["Follow through on a helpful routine before deciding whether it is working.", "Recall a person or experience that has earned your trust.", "What can I do without needing a guarantee?", "Today I can take a step without seeing the whole path."], ["Ask for help with one thing that feels uncomfortable.", "Take one small, safe step towards a task you have avoided.", "What safe action would I take if fear were not in charge?", "Today I choose courage over avoidance."], ["Notice one place where your actions and values differ; choose a small correction.", "Do one useful thing even if nobody will know.", "What would it mean to live my values today?", "Today I bring my actions closer to my values."], ["Listen to an unfamiliar suggestion without immediately rejecting it.", "Try a healthy routine you have been putting off.", "What might I learn by being open to a different approach?", "Today I am willing to learn."], ["Admit that you do not know something and ask a respectful question.", "Give another person credit for something they have taught you.", "Where could listening help more than explaining?", "Today I do not need to have all the answers."], ["Offer a small practical kindness, respecting the other person’s boundaries.", "Check in with someone who might appreciate a friendly message.", "How can I help without needing recognition?", "Today I can make a useful contribution."], ["Write down a difficult fact and a constructive response available to you.", "Notice an inconvenience without trying to change everything around it.", "What can I stop fighting that is outside my control?", "Today I can acknowledge reality and choose my response."], ["Thank someone for a specific kindness.", "Spend a few moments noticing something ordinary that supports you.", "What am I overlooking because it is familiar?", "Today I notice what is already here."], ["Give a slow task your attention without rushing it.", "When you feel impatient, allow yourself a moment before responding.", "Where am I demanding results before they have had time to grow?", "Today I allow progress to unfold."], ["Write privately about a hurt and what a safe boundary might look like.", "Discuss a resentment with a trusted person if you feel ready.", "What could letting go mean without excusing harm?", "Today I can move forward at my own pace."], ["Choose one commitment you can realistically complete.", "Acknowledge a mistake and consider a safe way to put it right.", "Which part of this situation is mine to address?", "Today I take ownership of my choices."], ["Notice a harsh thought about yourself and respond with a kinder one.", "Listen to someone without trying to fix their feelings.", "How would I respond to a friend in my position?", "Today kindness can coexist with accountability."], ["Return to one helpful habit even if yesterday was difficult.", "Break a challenging task into one manageable next step.", "What can I keep doing even when progress feels slow?", "Today I can begin again."], ["Name one outcome you cannot guarantee and focus on your next action.", "Share a worry with someone trustworthy instead of carrying it alone.", "What am I trying to control that I could release?", "Today I can ask for help and let go of what is not mine."]];
 const store = {
   get(k){ try { return localStorage.getItem('journey.' + k) || ''; } catch { return ''; } },
   set(k,v){ try { localStorage.setItem('journey.' + k, v); return true; } catch { return false; } }
@@ -490,20 +509,25 @@ function readableDate(d){
   return d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
 }
 function monthsAndDays(from, to){
-  let a = new Date(from), b = new Date(to);
-  let months = (b.getFullYear()-a.getFullYear())*12 + (b.getMonth()-a.getMonth());
-  let anchor = new Date(a); anchor.setMonth(anchor.getMonth()+months);
-  if (anchor > b) { months--; anchor = new Date(a); anchor.setMonth(anchor.getMonth()+months); }
-  const days = Math.floor((b - anchor) / 86400000);
-  return { months, days };
+  const a=new Date(from), b=new Date(to);
+  const anchorFor=m=>{const x=new Date(a),day=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+m);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+  let months=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();
+  if(anchorFor(months)>b) months--;
+  return {months,days:Math.floor((b-anchorFor(months))/86400000)};
 }
 function daily(){
   const d = new Date();
-  const n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(),0,1)) / 86400000);
-  const p = PRINCIPLES[n % PRINCIPLES.length];
+  const n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026,0,1)) / 86400000);
+  const idx = ((n % PRINCIPLES.length) + PRINCIPLES.length) % PRINCIPLES.length;
+  const p = PRINCIPLES[idx];
+  const extra = DAILY_EXTRAS[idx];
+  const cycle = ((Math.floor(n / PRINCIPLES.length) % 3)+3)%3;
+  const practice = [p[2],extra[0],extra[1]][cycle];
   $('dailyPrinciple').textContent = p[0];
   $('dailyMeaning').textContent = p[1];
-  $('dailyPractice').innerHTML = `<strong>Practise today:</strong> ${p[2]}`;
+  $('dailyPractice').innerHTML = `<strong>Practise today:</strong> ${practice}`;
+  $('dailyQuestion').innerHTML = `<strong>Something to reflect upon</strong>${extra[2]}`;
+  $('dailyAffirmation').textContent = extra[3];
   $('today').textContent = readableDate(d);
   $('todayLabel').textContent = d.toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short'});
   $('readingTitle').textContent = p[0] + ' in practice';
@@ -514,10 +538,10 @@ function daily(){
     'Today offers a chance to respond differently to familiar challenges.',
     'Steady change often grows from quiet decisions made one day at a time.'
   ];
-  const body = intros[Math.floor(n / PRINCIPLES.length) % intros.length] + ' ' + p[1] + ' We can ask for support, take one manageable step, and allow ourselves time to learn. We do not need to have everything worked out today.';
+  const body = intros[((Math.floor(n / PRINCIPLES.length) % intros.length)+intros.length)%intros.length] + ' ' + p[1] + ' We can ask for support, take one manageable step, and allow ourselves time to learn. We do not need to have everything worked out today.';
   $('reading').textContent = body;
   $('preview').textContent = body.split('. ').slice(0,2).join('. ') + '.';
-  $('reflection').innerHTML = `<strong>Today’s practice:</strong> ${p[2]}<br><br><strong>Question:</strong> What would this principle look like in one concrete action today?`;
+  $('reflection').innerHTML = `<strong>Today’s practice:</strong> ${practice}<br><br><strong>Question:</strong> ${extra[2]}`;
 }
 function buildLibrary(){
   $('library').innerHTML = PRINCIPLES.map(([name,meaning,practice], idx) => `
@@ -560,7 +584,7 @@ $('settings').addEventListener('submit', e => {
 
 function targets(s){
   const list = [[1,'24 hours','24h'],[30,'30 days','30d'],[60,'60 days','60d'],[90,'90 days','90d']].map(([d,l,k]) => ({t: s.getTime() + d*86400000, l, k}));
-  for (const m of [6,9,12,18,24,36,48,60,72,84,96,108,120]) {
+  for (const m of [6,9,12,18,...Array.from({length:99},(_,i)=>(i+2)*12)]) {
     let d = new Date(s), day = d.getDate();
     d.setDate(1); d.setMonth(d.getMonth() + m);
     const last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
@@ -594,7 +618,7 @@ function tick(){
   const sec = Math.max(0, Math.floor((now - s) / 1000));
   const totalDays = Math.floor(sec / 86400);
   const md = monthsAndDays(s, new Date(now));
-  $('clean').textContent = md.months >= 1 ? `${md.months} month${md.months===1?'':'s'} ${md.days ? `• ${md.days} day${md.days===1?'':'s'}` : ''}` : `${totalDays} day${totalDays===1?'':'s'}`;
+  $('clean').textContent = md.months >= 12 ? `${Math.floor(md.months/12)} year${Math.floor(md.months/12)===1?'':'s'}${md.months%12 ? ` • ${md.months%12}m` : ''}${md.days ? ` • ${md.days}d` : ''}` : md.months >= 1 ? `${md.months} month${md.months===1?'':'s'} ${md.days ? `• ${md.days} day${md.days===1?'':'s'}` : ''}` : `${totalDays} day${totalDays===1?'':'s'}`;
   $('clock').textContent = `${Math.floor(sec/3600)%24}h ${Math.floor(sec/60)%60}m ${sec%60}s`;
   $('sinceLine').textContent = `Since ${readableDate(s)}`;
 
