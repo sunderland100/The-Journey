@@ -339,6 +339,29 @@ body::before{background-size:cover; background-position:center center}
 
 @media(prefers-reduced-motion:reduce){.sparkle{animation:none!important}}
 
+
+/* V1.7.4: single image frame, deeper amber edges and balanced viewport */
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+#home:not([hidden]){flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(12px,2vh,20px)}
+#home .hero{margin:0;padding:5px 0;box-shadow:none!important;border:0!important}
+#home .quote{margin:0 auto;max-width:95%}
+#home .daily-focus{margin:0 2px;padding:18px 15px 20px}
+#home .daily-focus #dailyMeaning{margin-bottom:19px}
+#home .home-pair{margin:0 0 8px;gap:12px}
+#home .home-pair .card{min-height:122px;padding:13px 8px}
+.card:not(.hero),#home .daily-focus,.home-pair .card,#principles>.card,.principle-drop,.ring,.nav-shell{
+ border-color:#b98735!important;border-top-color:#efc77e!important;border-left-color:#d5a653!important;
+ box-shadow:0 9px 16px #0009,0 2px 3px #281704,0 0 5px #dc962b99,0 0 13px #b86b1e44,inset 0 2px 2px #ffe0a477,inset 0 -5px 8px #0008!important;
+}
+#home .daily-focus,.home-pair .card,#principles>.card,.principle-drop{border-radius:23px}
+#home .daily-focus::after,.home-pair .card::after{left:8%;width:84%;height:2px;background:linear-gradient(90deg,transparent,#b87521 12%,#ffe1a1 46%,#b87521 88%,transparent);box-shadow:0 0 7px #e69c32;}
+.title,.section-head h2,.reading-title,.principle-word,.milestone-name,.home-pair h2{color:#efc477!important;text-shadow:0 1px 0 #ffdfa0,0 3px 3px #472800,0 0 10px #bc762e55!important}
+.nav-shell button.active{color:#ffd18a;background:radial-gradient(ellipse at bottom,#a65b1f99,transparent 76%);box-shadow:inset 0 -2px #d9953f;text-shadow:0 0 8px #d78b2b}
+.nav-shell button.active svg{filter:drop-shadow(0 0 5px #dc8626)}
+#readings .reading-hero-image{height:clamp(150px,27vh,240px)!important;margin:0 0 17px!important;border:2px solid #c38b3c!important;border-top-color:#f5d394!important;border-radius:19px!important;box-shadow:0 5px 12px #0009,0 0 8px #d68b3180,inset 0 2px 2px #ffe2a777!important;background-position:center 52%!important}
+#home .milestone-card::before{position:static;inset:auto;grid-column:1;grid-row:1/5;background:url('gold-coin.jpg') center/cover;box-shadow:0 0 7px #cf8b39;border-radius:50%}
+@media(max-width:360px){#home .daily-focus{padding:14px 10px}#home .home-pair .card{padding:10px 5px}}
+
 </style>
 </head>
 <body>
@@ -440,7 +463,7 @@ body::before{background-size:cover; background-position:center center}
 
   <section id="readings" class="page" hidden>
     <div class="card reading-main">
-      <div class="reading-hero-module"><div class="landscape-band reading-hero-image"></div></div>
+      <div class="landscape-band reading-hero-image" role="img" aria-label="Seasonal landscape"></div>
       <div class="overline" id="today"></div>
       <div class="reading-title" id="readingTitle"></div>
       <p id="reading"></p>
