@@ -361,6 +361,66 @@ main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 #readings .reading-hero-image{height:clamp(150px,27vh,240px)!important;margin:0 0 17px!important;border:2px solid #c38b3c!important;border-top-color:#f5d394!important;border-radius:19px!important;box-shadow:0 5px 12px #0009,0 0 8px #d68b3180,inset 0 2px 2px #ffe2a777!important;background-position:center 52%!important}
 #home .milestone-card::before{position:static;inset:auto;grid-column:1;grid-row:1/5;background:url('gold-coin.jpg') center/cover;box-shadow:0 0 7px #cf8b39;border-radius:50%}
 @media(max-width:360px){#home .daily-focus{padding:14px 10px}#home .home-pair .card{padding:10px 5px}}
+/* V1.7.7 action module styling */
+#home .daily-focus #dailyPractice{
+  display:grid;
+  grid-template-columns:43px minmax(0,1fr);
+  column-gap:8px;
+  align-items:center;
+  margin:4px 0 0;
+  padding:10px 10px 10px 0;
+  min-height:74px;
+  border:1px solid #edc77e!important;
+  border-radius:18px;
+  background:radial-gradient(ellipse at top,#35524b88,transparent 80%),#101f24ec!important;
+  box-shadow:0 0 8px #e3af5055,inset 0 0 12px #e7b96122,0 6px 14px rgba(0,0,0,.26)!important;
+  color:#fff5e7;
+  position:relative;
+  overflow:hidden;
+  text-align:left;
+}
+#home .daily-focus #dailyPractice::before{
+  content:"";
+  position:static;
+  transform:none;
+  width:43px;
+  height:43px;
+  grid-column:1;
+  grid-row:1 / 3;
+  align-self:center;
+  justify-self:center;
+  border-radius:50%;
+  background:url('gold-leaf.jpg') center/cover;
+  box-shadow:0 0 8px #ffcb66;
+  mix-blend-mode:normal;
+}
+#home .daily-focus #dailyPractice::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  bottom:-1px;
+  left:8%;
+  width:84%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#b87521 12%,#ffe1a1 46%,#b87521 88%,transparent);
+  box-shadow:0 0 7px #e69c32;
+}
+#home .daily-focus #dailyPractice strong{
+  display:block;
+  grid-column:2;
+  margin:0 0 3px;
+  font:600 clamp(16px,4.2vw,21px)/1.08 Georgia,serif;
+  color:#ffe1a0;
+  text-shadow:0 2px 2px #4b2f07,0 0 8px rgba(255,194,77,.35);
+}
+#home .daily-focus #dailyPractice{
+  font:15px/1.28 Georgia,serif;
+}
+@media(max-width:360px){
+  #home .daily-focus #dailyPractice{grid-template-columns:33px minmax(0,1fr);padding:9px 8px 9px 0;font-size:13px}
+  #home .daily-focus #dailyPractice::before{width:33px;height:33px}
+  #home .daily-focus #dailyPractice strong{font-size:15px}
+}
 
 
 /* V1.7.5 — feathered text shadows; typography and layout retained */
