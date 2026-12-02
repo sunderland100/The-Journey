@@ -155,6 +155,9 @@ main{max-width:620px;margin:0 auto;padding:18px 16px 120px}
   var(--heroImage) center/cover no-repeat;
   border:1px solid rgba(255,255,255,.05);
 }
+.reading-hero-module{margin:0 0 14px;padding:10px;border-radius:22px;border:1px solid #e7c67a;background:linear-gradient(145deg, rgba(18,52,54,.88), rgba(8,23,30,.94));box-shadow:0 0 14px rgba(239,199,121,.28), inset 0 0 12px rgba(255,222,134,.1);position:relative;overflow:hidden}
+.reading-hero-module::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg, rgba(255,255,255,.06), transparent 26%, transparent 72%, rgba(255,255,255,.03))}
+.reading-hero-image{margin:0;height:132px;border-radius:16px;border:1px solid rgba(255,227,170,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04), 0 0 10px rgba(239,199,121,.18)}
 .principle-word{font-size:36px;line-height:1.05;font-weight:700;color:var(--gold-soft);margin:2px 0 8px;font-family:Georgia, "Times New Roman", serif;text-shadow:0 0 16px rgba(239,199,121,.14)}
 .practice{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:var(--text)}
 .button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -393,7 +396,7 @@ body::before{background-size:cover; background-position:center center}
 
   <section id="readings" class="page" hidden>
     <div class="card reading-main">
-      <div class="landscape-band"></div>
+      <div class="reading-hero-module"><div class="landscape-band reading-hero-image"></div></div>
       <div class="overline" id="today"></div>
       <div class="reading-title" id="readingTitle"></div>
       <p id="reading"></p>
